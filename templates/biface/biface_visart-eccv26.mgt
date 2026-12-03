@@ -3341,14 +3341,17 @@
                 0,
                 0
             ],
-            "inputs": {}
+            "inputs": {},
+            "internalInputs": {
+                "color": "#575963"
+            }
         },
         "ConvertSfMFormat_1": {
             "nodeType": "ConvertSfMFormat",
             "version": "2.0",
             "position": [
-                0,
-                0
+                2200,
+                320
             ],
             "inputs": {
                 "input": "{ExportImages_2.outputSfMData}",
@@ -3357,94 +3360,119 @@
                     "dspsift",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "DepthMapFilter_1": {
             "nodeType": "DepthMapFilter",
             "version": "4.0",
             "position": [
-                0,
+                2420,
                 0
             ],
             "inputs": {
                 "input": "{DepthMap_1.input}",
                 "depthMapsFolder": "{DepthMap_1.output}"
+            },
+            "internalInputs": {
+                "color": "#6B5B7B"
             }
         },
         "DepthMap_1": {
             "nodeType": "DepthMap",
             "version": "5.1",
             "position": [
-                0,
+                2200,
                 0
             ],
             "inputs": {
-                "input": "{IntrinsicsTransforming_1.output}",
+                "input": "{ExportImages_1.target}",
                 "imagesFolder": "{ExportImages_1.output}"
+            },
+            "internalInputs": {
+                "color": "#6B5B7B"
             }
         },
         "ExportImages_1": {
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                0,
+                1980,
                 0
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_1.input}",
                 "target": "{IntrinsicsTransforming_1.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "outputFileType": "png"
+            },
+            "internalInputs": {
+                "label": "ExportMesh",
+                "comment": "Undistorted, masked images of the views of the proxy mesh, read by DepthMap.",
+                "color": "#6B5B7B"
             }
         },
         "ExportImages_2": {
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                0,
-                0
+                1980,
+                320
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_2.input}",
                 "target": "{IntrinsicsTransforming_2.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ]
+            },
+            "internalInputs": {
+                "label": "ExportPS",
+                "comment": "Undistorted, masked photometric stereo images, read by the photometric stereo node.",
+                "color": "#4F7566"
             }
         },
         "FeatureExtraction_1": {
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                0,
+                660,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{ImageSegmentationSam3_1.input}",
                 "masksFolder": "{ImageSegmentationSam3_1.output}"
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "FeatureExtraction_2": {
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                0,
-                0
+                440,
+                320
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "describerTypes": [
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "version": "2.1",
             "position": [
-                0,
+                1100,
                 0
             ],
             "inputs": {
@@ -3455,139 +3483,176 @@
                     "dspsift",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                0,
+                880,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{FeatureExtraction_1.input}",
                 "featuresFolders": [
                     "{FeatureExtraction_1.output}",
                     "{FeatureExtraction_2.output}"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageProcessing_1": {
             "nodeType": "ImageProcessing",
             "version": "4.1",
             "position": [
-                0,
+                220,
                 0
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
                 "extension": "exr"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                0,
+                440,
                 0
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "prompt": "stone",
                 "extensionOut": "png"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "IntrinsicsTransforming_1": {
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                0,
+                1760,
                 0
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortMesh",
+                "comment": "Undistorted cameras of the views used for the proxy mesh (DepthMap, Meshing).",
+                "color": "#6B5B7B"
             }
         },
         "IntrinsicsTransforming_2": {
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                0,
-                0
+                1760,
+                320
             ],
             "inputs": {
                 "input": "{SfMTransfer_2.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortPS",
+                "comment": "Undistorted cameras of all the photometric stereo images (one per LED and per pose).",
+                "color": "#4F7566"
             }
         },
         "LedGetterLights_1": {
             "nodeType": "LedGetterLights",
             "version": "1.0",
             "position": [
-                0,
-                0
+                3080,
+                320
             ],
             "inputs": {
                 "inputSfm": "{ConvertSfMFormat_1.output}",
                 "downscale": 2,
                 "inputMesh": "{MeshFiltering_1.outputMesh}",
                 "lightRig": true
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "LedGetterPS_1": {
             "nodeType": "LedGetterPS",
             "version": "1.0",
             "position": [
-                0,
-                0
+                3300,
+                320
             ],
             "inputs": {
-                "inputSfm": "{ConvertSfMFormat_1.output}",
+                "inputSfm": "{LedGetterLights_1.inputSfm}",
                 "downscale": 2,
-                "inputMesh": "{MeshFiltering_1.outputMesh}",
+                "inputMesh": "{LedGetterLights_1.inputMesh}",
                 "inputLights": "{LedGetterLights_1.outputFolder}"
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "MeshFiltering_1": {
             "nodeType": "MeshFiltering",
             "version": "3.0",
             "position": [
-                0,
+                2860,
                 0
             ],
             "inputs": {
                 "inputMesh": "{Meshing_1.outputMesh}"
+            },
+            "internalInputs": {
+                "color": "#6B5B7B"
             }
         },
         "MeshRemoveUnseenFaces_1": {
             "nodeType": "MeshRemoveUnseenFaces",
             "version": "3.0",
             "position": [
-                0,
-                0
+                3740,
+                320
             ],
             "inputs": {
                 "input": "{RNbNeuS2_1.outputAlbedoSfm}",
                 "inputMesh": "{RNbNeuS2_1.outputMesh}"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "Meshing_1": {
             "nodeType": "Meshing",
             "version": "7.0",
             "position": [
-                0,
+                2640,
                 0
             ],
             "inputs": {
                 "input": "{DepthMapFilter_1.input}",
                 "depthMapsFolder": "{DepthMapFilter_1.output}"
+            },
+            "internalInputs": {
+                "color": "#6B5B7B"
             }
         },
         "RNbNeuS2_1": {
             "nodeType": "RNbNeuS2",
             "version": "2.2",
             "position": [
-                0,
-                0
+                3520,
+                320
             ],
             "inputs": {
                 "inputNormalSfm": "{LedGetterPS_1.outputSfmDataNormal}",
@@ -3595,62 +3660,81 @@
                 "inputMaskFolder": "{LedGetterPS_1.outputMaskFolder}",
                 "meshResolution": 512,
                 "scalingMode": "silhouettes"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "SfMFilter_1": {
             "nodeType": "SfMFilter",
             "version": "2.0",
             "position": [
-                0,
-                0
+                1320,
+                -256
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
                 "expression": "contains(path, \"/MV/\")"
+            },
+            "internalInputs": {
+                "color": "#6B5B7B"
             }
         },
         "SfMFilter_2": {
             "nodeType": "SfMFilter",
             "version": "2.0",
             "position": [
-                0,
-                0
+                1320,
+                320
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
                 "expression": "contains(path, \"/PS/\") and match(path, \"(?i)(all_leds|ambient)|/LIGHT\\.\") == False"
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "SfMTransfer_1": {
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                0,
+                1540,
                 0
             ],
             "inputs": {
                 "input": "{SfMFilter_1.outputSfMData_selected}",
                 "reference": "{StructureFromMotion_1.output}"
+            },
+            "internalInputs": {
+                "label": "PosesToMesh",
+                "comment": "Gives the views of the proxy mesh the poses computed by the SfM.",
+                "color": "#6B5B7B"
             }
         },
         "SfMTransfer_2": {
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                0,
-                0
+                1540,
+                320
             ],
             "inputs": {
                 "input": "{SfMFilter_2.outputSfMData_selected}",
                 "reference": "{StructureFromMotion_1.output}",
                 "transferLandmarks": false
+            },
+            "internalInputs": {
+                "label": "PosesToPS",
+                "comment": "Gives each photometric stereo image the pose computed by the SfM for its object pose.",
+                "color": "#4F7566"
             }
         },
         "StructureFromMotion_1": {
             "nodeType": "StructureFromMotion",
             "version": "3.3",
             "position": [
-                0,
+                1320,
                 0
             ],
             "inputs": {
@@ -3663,17 +3747,20 @@
                     "dspsift",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "Texturing_1": {
             "nodeType": "Texturing",
             "version": "6.0",
             "position": [
-                0,
-                0
+                3960,
+                320
             ],
             "inputs": {
-                "input": "{RNbNeuS2_1.outputAlbedoSfm}",
+                "input": "{MeshRemoveUnseenFaces_1.input}",
                 "imagesFolder": "{RNbNeuS2_1.outputAlbedoFolder}",
                 "inputMesh": "{MeshRemoveUnseenFaces_1.outputMesh}",
                 "textureSide": 4096,
@@ -3686,6 +3773,9 @@
                 "correctEV": false,
                 "visibilityRemappingMethod": "MeshItself",
                 "subdivisionTargetRatio": 0.0
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         }
     }

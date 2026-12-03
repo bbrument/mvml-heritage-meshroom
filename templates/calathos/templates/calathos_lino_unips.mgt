@@ -2229,104 +2229,132 @@
                 0,
                 0
             ],
-            "inputs": {}
+            "inputs": {},
+            "internalInputs": {
+                "color": "#575963"
+            }
         },
         "ExportImages_1": {
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                0,
+                1760,
                 0
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_1.input}",
                 "target": "{IntrinsicsTransforming_1.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "outputFileType": "png"
+            },
+            "internalInputs": {
+                "label": "ExportPS",
+                "comment": "Undistorted, masked photometric stereo images, read by the photometric stereo node.",
+                "color": "#4F7566"
             }
         },
         "FeatureExtraction_1": {
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                0,
+                660,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{ImageSegmentationSam3_1.input}",
                 "masksFolder": "{ImageSegmentationSam3_1.output}"
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "version": "2.1",
             "position": [
-                0,
+                1100,
                 0
             ],
             "inputs": {
                 "input": "{ImageMatching_1.input}",
                 "featuresFolders": "{ImageMatching_1.featuresFolders}",
                 "imagePairsList": "{ImageMatching_1.output}"
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                0,
+                880,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{FeatureExtraction_1.input}",
                 "featuresFolders": [
                     "{FeatureExtraction_1.output}"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "ImageProcessing_1": {
             "nodeType": "ImageProcessing",
             "version": "4.1",
             "position": [
-                0,
+                220,
                 0
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
                 "extension": "exr"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                0,
+                440,
                 0
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "prompt": "terracotta",
                 "extensionOut": "png"
+            },
+            "internalInputs": {
+                "color": "#575963"
             }
         },
         "IntrinsicsTransforming_1": {
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                0,
+                1540,
                 0
             ],
             "inputs": {
                 "input": "{StructureFromMotion_1.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortPS",
+                "comment": "Undistorted cameras of all the photometric stereo images (one per LED and per pose).",
+                "color": "#4F7566"
             }
         },
         "LINOUniPS_1": {
             "nodeType": "LINOUniPS",
             "version": "2.1",
             "position": [
-                0,
+                1980,
                 0
             ],
             "inputs": {
@@ -2335,25 +2363,31 @@
                 "nbImages": 10,
                 "estimateAlbedo": true,
                 "keepLandmarks": false
+            },
+            "internalInputs": {
+                "color": "#4F7566"
             }
         },
         "MeshRemoveUnseenFaces_1": {
             "nodeType": "MeshRemoveUnseenFaces",
             "version": "3.0",
             "position": [
-                0,
+                2420,
                 0
             ],
             "inputs": {
                 "input": "{RNbNeuS2_1.outputAlbedoSfm}",
                 "inputMesh": "{RNbNeuS2_1.outputMesh}"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "RNbNeuS2_1": {
             "nodeType": "RNbNeuS2",
             "version": "2.2",
             "position": [
-                0,
+                2200,
                 0
             ],
             "inputs": {
@@ -2362,13 +2396,16 @@
                 "inputMaskFolder": "{LINOUniPS_1.outputMaskFolder}",
                 "meshResolution": 512,
                 "scalingMode": "silhouettes"
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         },
         "StructureFromMotion_1": {
             "nodeType": "StructureFromMotion",
             "version": "3.3",
             "position": [
-                0,
+                1320,
                 0
             ],
             "inputs": {
@@ -2377,17 +2414,20 @@
                 "matchesFolders": [
                     "{FeatureMatching_1.output}"
                 ]
+            },
+            "internalInputs": {
+                "color": "#3E5C76"
             }
         },
         "Texturing_1": {
             "nodeType": "Texturing",
             "version": "6.0",
             "position": [
-                0,
+                2640,
                 0
             ],
             "inputs": {
-                "input": "{RNbNeuS2_1.outputAlbedoSfm}",
+                "input": "{MeshRemoveUnseenFaces_1.input}",
                 "imagesFolder": "{RNbNeuS2_1.outputAlbedoFolder}",
                 "inputMesh": "{MeshRemoveUnseenFaces_1.outputMesh}",
                 "textureSide": 4096,
@@ -2400,6 +2440,9 @@
                 "correctEV": false,
                 "visibilityRemappingMethod": "MeshItself",
                 "subdivisionTargetRatio": 0.0
+            },
+            "internalInputs": {
+                "color": "#9A7448"
             }
         }
     }

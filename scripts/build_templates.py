@@ -20,10 +20,14 @@ Names: <object> (LINO-UniPS, normals only), <object>_lino (LINO-UniPS, normals a
 PUBLISHED maps the names to the files of templates/.
 """
 import os
+import pathlib
 import sys
 
 import meshroom.core
 from meshroom.core.graph import Graph
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from style_templates import style  # noqa: E402
 
 OBJECTS = {
     # name: (SAM3 prompt, mask the dspsift features, add unmasked tag16h5 features)
@@ -358,6 +362,7 @@ def main():
         path = os.path.join(outFolder, PUBLISHED[name] if tree else name + ".mgt")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         g.save(path, template=True)
+        style(pathlib.Path(path))  # colours, positions, labels, neighbour-to-neighbour links
         print("Saved", path, "-", len(g.nodes), "nodes,", len(g.edges), "edges")
 
 
