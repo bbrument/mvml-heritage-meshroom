@@ -28,7 +28,7 @@ TYPE_GROUP = {
     "DepthMap": "mesh", "DepthMapFilter": "mesh", "Meshing": "mesh", "MeshFiltering": "mesh",
     "ConvertSfMFormat": "ps", "LedGetterLights": "ps", "LedGetterPS": "ps", "LINOUniPS": "ps",
     "UniMSPS": "ps", "SDMUniPS": "ps",
-    "RNbNeuS2": "rnb", "MeshRemoveUnseenFaces": "rnb", "Texturing": "rnb",
+    "RNbNeuS2": "rnb", "OpenRNb": "rnb", "MeshRemoveUnseenFaces": "rnb", "Texturing": "rnb",
     "EngravingSeg": "extra",
 }
 BRANCH_TYPES = ("SfMFilter", "SfMTransfer", "IntrinsicsTransforming", "ExportImages")
