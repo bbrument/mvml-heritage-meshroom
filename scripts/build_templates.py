@@ -305,12 +305,16 @@ def build_ps_only_ledgetter(name, prompt):
     """PS-only graph with LED-getter: the photogrammetric proxy comes from the pose reference images.
 
     Without a separate MV set, the dense photogrammetry runs on the reference images of the structure from motion (one
-    all-LED image per pose), read undistorted from the PNG exports. All the PS images are exported as linear EXR,
-    reference images included: they hold the pose masks (maskPoseReferenceOnly) but are not lighting images
-    (excludePoseReferenceImage).
+    all-LED image per pose), read undistorted from the PNG exports: only these views are exported as PNG. All the PS
+    images are exported as linear EXR, reference images included: they hold the pose masks (maskPoseReferenceOnly)
+    but are not lighting images (excludePoseReferenceImage).
     """
     g, nodes = buildPsOnlyFrontEnd(prompt, namingMode="viewid")  # DepthMap reads <viewId>.png
     references = g.addNewNode("IntrinsicsTransforming", input=nodes["sfm"].output, type="pinhole")
+    g.removeEdge(nodes["export"].input)
+    g.removeEdge(nodes["export"].target)
+    g.addEdge(references.input, nodes["export"].input)  # PNG of the views of the SfM only, not of all the PS images
+    g.addEdge(references.output, nodes["export"].target)
     depthMap = g.addNewNode("DepthMap", input=references.output, imagesFolder=nodes["export"].output)
     depthMapFilter = g.addNewNode("DepthMapFilter", input=depthMap.input, depthMapsFolder=depthMap.output)
     meshing = g.addNewNode("Meshing", input=depthMapFilter.input, depthMapsFolder=depthMapFilter.output)
