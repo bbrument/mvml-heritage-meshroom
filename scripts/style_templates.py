@@ -4,7 +4,7 @@
 Usage: python3 style_templates.py <file.mgt | folder> [...]      (plain Python 3, no dependency)
 
 For each template: one colour per part of the pipeline, an explicit position per node (column = depth in the graph,
-row = branch), a label and a comment on the IntrinsicsTransforming / ExportImages / SfMTransfer of each branch.
+row = branch), a comment per node, a label on the IntrinsicsTransforming / ExportImages / SfMTransfer of each branch.
 Links go from neighbour to neighbour (see chain_links). Node inputs keep their values, so node UIDs do not change.
 Running it again changes nothing. build_templates.py applies it to every template it writes.
 """
@@ -46,10 +46,37 @@ NOTES = {  # (type, group) -> (label, comment); labels of at most 14 characters,
         "ExportPS",
         "Undistorted, masked photometric stereo images, read by the photometric stereo node."),
     ("SfMTransfer", "mesh"): (
-        "PosesToMesh", "Gives the views of the proxy mesh the poses computed by the SfM."),
+        "PosesToMesh", "Gives the multi-view images the poses computed by the structure from motion."),
     ("SfMTransfer", "ps"): (
         "PosesToPS",
-        "Gives each photometric stereo image the pose computed by the SfM for its object pose."),
+        "Gives each multi-light image the pose computed by the structure from motion for its viewpoint."),
+}
+COMMENTS = {  # node type -> comment shown on the node; (type, group) for the nodes that serve a branch
+    "CameraInit": "Input images (multi-view, multi-light) and their camera metadata.",
+    "ImageProcessing": "Develops the input images to linear EXR for the next nodes.",
+    "ImageSegmentationSam3": "Mask of the object in each image, from a text prompt (SAM 3).",
+    ("SfMFilter", "prep"): "Keeps the views used to align the cameras: one reference image per pose.",
+    ("SfMFilter", "mesh"): "Selects the multi-view images, used for the proxy mesh.",
+    ("SfMFilter", "ps"): "Selects the multi-light images, used for the photometric stereo.",
+    "FeatureExtraction": "Features of each image (keypoints or AprilTags), used to align the cameras.",
+    "ImageMatching": "Pairs of images likely to see the same part of the object.",
+    "FeatureMatching": "Matches the features between the paired images.",
+    "StructureFromMotion": "Camera poses and intrinsics, with a sparse point cloud.",
+    "DepthMap": "Depth map of each multi-view image.",
+    "DepthMapFilter": "Keeps the depths that are consistent between views.",
+    "Meshing": "Proxy mesh, fused from the depth maps.",
+    "MeshFiltering": "Smooths the proxy mesh and removes its large triangles.",
+    "ConvertSfMFormat": "Cameras of the multi-light images as a .sfm file, the format read by the LED-getter nodes.",
+    "LedGetterLights": "Light self-calibration (LED-getter): position and intensity of each LED, from the images "
+                       "and the proxy mesh.",
+    "LedGetterPS": "Calibrated photometric stereo (LED-getter): normal and albedo maps of each pose.",
+    "LINOUniPS": "Universal photometric stereo (LINO-UniPS): normal map of each pose, without light calibration.",
+    "SDMUniPS": "Universal photometric stereo (SDM-UniPS): normal map of each pose, without light calibration.",
+    "UniMSPS": "Universal photometric stereo (Uni-MS-PS): normal map of each pose, without light calibration.",
+    "RNbNeuS2": "Multi-view normal integration (RNb-NeuS2): one mesh from the normal maps of all the poses.",
+    "OpenRNb": "Multi-view normal integration (Open-RNb): one mesh from the normal maps of all the poses.",
+    "MeshRemoveUnseenFaces": "Removes the faces that no camera sees, before texturing.",
+    "Texturing": "Textures the mesh with the albedo maps.",
 }
 STEP_X, STEP_Y = 220, 320
 
@@ -165,6 +192,9 @@ def style(path):
         node["position"] = [int(column * STEP_X), int(row * STEP_Y)]
 
         internal = {"color": COLORS[grp]}
+        comment = COMMENTS.get((nodeType, grp), COMMENTS.get(nodeType))
+        if comment:
+            internal = {"comment": comment, "color": COLORS[grp]}
         note = NOTES.get((nodeType, grp))
         if note and nodeType in BRANCH_TYPES:
             internal = {"label": note[0], "comment": note[1], "color": COLORS[grp]}

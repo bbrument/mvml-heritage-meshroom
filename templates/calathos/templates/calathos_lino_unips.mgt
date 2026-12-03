@@ -2231,6 +2231,7 @@
             ],
             "inputs": {},
             "internalInputs": {
+                "comment": "Input images (multi-view, multi-light) and their camera metadata.",
                 "color": "#575963"
             }
         },
@@ -2267,6 +2268,7 @@
                 "masksFolder": "{ImageSegmentationSam3_1.output}"
             },
             "internalInputs": {
+                "comment": "Features of each image (keypoints or AprilTags), used to align the cameras.",
                 "color": "#3E5C76"
             }
         },
@@ -2283,6 +2285,7 @@
                 "imagePairsList": "{ImageMatching_1.output}"
             },
             "internalInputs": {
+                "comment": "Matches the features between the paired images.",
                 "color": "#3E5C76"
             }
         },
@@ -2300,6 +2303,7 @@
                 ]
             },
             "internalInputs": {
+                "comment": "Pairs of images likely to see the same part of the object.",
                 "color": "#3E5C76"
             }
         },
@@ -2315,6 +2319,7 @@
                 "extension": "exr"
             },
             "internalInputs": {
+                "comment": "Develops the input images to linear EXR for the next nodes.",
                 "color": "#575963"
             }
         },
@@ -2331,6 +2336,7 @@
                 "extensionOut": "png"
             },
             "internalInputs": {
+                "comment": "Mask of the object in each image, from a text prompt (SAM 3).",
                 "color": "#575963"
             }
         },
@@ -2365,6 +2371,7 @@
                 "keepLandmarks": false
             },
             "internalInputs": {
+                "comment": "Universal photometric stereo (LINO-UniPS): normal map of each pose, without light calibration.",
                 "color": "#4F7566"
             }
         },
@@ -2380,6 +2387,7 @@
                 "inputMesh": "{RNbNeuS2_1.outputMesh}"
             },
             "internalInputs": {
+                "comment": "Removes the faces that no camera sees, before texturing.",
                 "color": "#9A7448"
             }
         },
@@ -2398,6 +2406,7 @@
                 "scalingMode": "silhouettes"
             },
             "internalInputs": {
+                "comment": "Multi-view normal integration (RNb-NeuS2): one mesh from the normal maps of all the poses.",
                 "color": "#9A7448"
             }
         },
@@ -2416,6 +2425,7 @@
                 ]
             },
             "internalInputs": {
+                "comment": "Camera poses and intrinsics, with a sparse point cloud.",
                 "color": "#3E5C76"
             }
         },
@@ -2442,6 +2452,7 @@
                 "subdivisionTargetRatio": 0.0
             },
             "internalInputs": {
+                "comment": "Textures the mesh with the albedo maps.",
                 "color": "#9A7448"
             }
         }

@@ -3343,6 +3343,7 @@
             ],
             "inputs": {},
             "internalInputs": {
+                "comment": "Input images (multi-view, multi-light) and their camera metadata.",
                 "color": "#575963"
             }
         },
@@ -3358,6 +3359,7 @@
                 "fileExt": "sfm"
             },
             "internalInputs": {
+                "comment": "Cameras of the multi-light images as a .sfm file, the format read by the LED-getter nodes.",
                 "color": "#4F7566"
             }
         },
@@ -3373,6 +3375,7 @@
                 "depthMapsFolder": "{DepthMap_1.output}"
             },
             "internalInputs": {
+                "comment": "Keeps the depths that are consistent between views.",
                 "color": "#6B5B7B"
             }
         },
@@ -3388,6 +3391,7 @@
                 "imagesFolder": "{ExportImages_1.output}"
             },
             "internalInputs": {
+                "comment": "Depth map of each multi-view image.",
                 "color": "#6B5B7B"
             }
         },
@@ -3443,6 +3447,7 @@
                 "input": "{ImageProcessing_1.outSfMData}"
             },
             "internalInputs": {
+                "comment": "Features of each image (keypoints or AprilTags), used to align the cameras.",
                 "color": "#3E5C76"
             }
         },
@@ -3459,6 +3464,7 @@
                 "imagePairsList": "{ImageMatching_1.output}"
             },
             "internalInputs": {
+                "comment": "Matches the features between the paired images.",
                 "color": "#3E5C76"
             }
         },
@@ -3476,6 +3482,7 @@
                 ]
             },
             "internalInputs": {
+                "comment": "Pairs of images likely to see the same part of the object.",
                 "color": "#3E5C76"
             }
         },
@@ -3491,6 +3498,7 @@
                 "extension": "exr"
             },
             "internalInputs": {
+                "comment": "Develops the input images to linear EXR for the next nodes.",
                 "color": "#575963"
             }
         },
@@ -3507,6 +3515,7 @@
                 "extensionOut": "png"
             },
             "internalInputs": {
+                "comment": "Mask of the object in each image, from a text prompt (SAM 3).",
                 "color": "#575963"
             }
         },
@@ -3555,6 +3564,7 @@
                 "inputMesh": "{MeshFiltering_1.outputMesh}"
             },
             "internalInputs": {
+                "comment": "Light self-calibration (LED-getter): position and intensity of each LED, from the images and the proxy mesh.",
                 "color": "#4F7566"
             }
         },
@@ -3572,6 +3582,7 @@
                 "inputLights": "{LedGetterLights_1.outputFolder}"
             },
             "internalInputs": {
+                "comment": "Calibrated photometric stereo (LED-getter): normal and albedo maps of each pose.",
                 "color": "#4F7566"
             }
         },
@@ -3586,6 +3597,7 @@
                 "inputMesh": "{Meshing_1.outputMesh}"
             },
             "internalInputs": {
+                "comment": "Smooths the proxy mesh and removes its large triangles.",
                 "color": "#6B5B7B"
             }
         },
@@ -3601,6 +3613,7 @@
                 "inputMesh": "{RNbNeuS2_1.outputMesh}"
             },
             "internalInputs": {
+                "comment": "Removes the faces that no camera sees, before texturing.",
                 "color": "#9A7448"
             }
         },
@@ -3616,6 +3629,7 @@
                 "depthMapsFolder": "{DepthMapFilter_1.output}"
             },
             "internalInputs": {
+                "comment": "Proxy mesh, fused from the depth maps.",
                 "color": "#6B5B7B"
             }
         },
@@ -3634,6 +3648,7 @@
                 "scalingMode": "silhouettes"
             },
             "internalInputs": {
+                "comment": "Multi-view normal integration (RNb-NeuS2): one mesh from the normal maps of all the poses.",
                 "color": "#9A7448"
             }
         },
@@ -3649,6 +3664,7 @@
                 "expression": "contains(path, \"/MV/\")"
             },
             "internalInputs": {
+                "comment": "Selects the multi-view images, used for the proxy mesh.",
                 "color": "#6B5B7B"
             }
         },
@@ -3664,6 +3680,7 @@
                 "expression": "contains(path, \"/PS/\") and match(path, \"(?i)(all_leds|ambient)|/LIGHT\\.\") == False"
             },
             "internalInputs": {
+                "comment": "Selects the multi-light images, used for the photometric stereo.",
                 "color": "#4F7566"
             }
         },
@@ -3680,7 +3697,7 @@
             },
             "internalInputs": {
                 "label": "PosesToMesh",
-                "comment": "Gives the views of the proxy mesh the poses computed by the SfM.",
+                "comment": "Gives the multi-view images the poses computed by the structure from motion.",
                 "color": "#6B5B7B"
             }
         },
@@ -3698,7 +3715,7 @@
             },
             "internalInputs": {
                 "label": "PosesToPS",
-                "comment": "Gives each photometric stereo image the pose computed by the SfM for its object pose.",
+                "comment": "Gives each multi-light image the pose computed by the structure from motion for its viewpoint.",
                 "color": "#4F7566"
             }
         },
@@ -3717,6 +3734,7 @@
                 ]
             },
             "internalInputs": {
+                "comment": "Camera poses and intrinsics, with a sparse point cloud.",
                 "color": "#3E5C76"
             }
         },
@@ -3743,6 +3761,7 @@
                 "subdivisionTargetRatio": 0.0
             },
             "internalInputs": {
+                "comment": "Textures the mesh with the albedo maps.",
                 "color": "#9A7448"
             }
         }
