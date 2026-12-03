@@ -135,7 +135,7 @@ def style(path):
         if nodeType in TYPE_GROUP:
             return TYPE_GROUP[nodeType]
         below = {graph[d]["nodeType"] for d in descendants(name)}
-        if nodeType == "SfMFilter" and "ImageProcessing" in below:
+        if nodeType == "SfMFilter" and "StructureFromMotion" in below:  # selection in the trunk
             return "prep"
         # branch served: photometric stereo if it is reached without going through the proxy mesh
         direct = {graph[d]["nodeType"] for d in descendants(name, stop=("DepthMap",))}
