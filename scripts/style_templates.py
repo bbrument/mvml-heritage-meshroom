@@ -7,6 +7,9 @@ For each template: one colour per part of the pipeline, an explicit position per
 row = branch), a comment per node, a label on the IntrinsicsTransforming / ExportImages / SfMTransfer of each branch.
 Links go from neighbour to neighbour (see chain_links). Node inputs keep their values, so node UIDs do not change.
 Running it again changes nothing. build_templates.py applies it to every template it writes.
+
+Positions: scripts/positions/<template file name>.json ({"<node name>": [x, y]}, the "Layered" auto-layout of
+Meshroom) replaces the grid when it exists. It must name exactly the nodes of the template.
 """
 import json
 import re
@@ -79,6 +82,7 @@ COMMENTS = {  # node type -> comment shown on the node; (type, group) for the no
     "Texturing": "Textures the mesh with the albedo maps.",
 }
 STEP_X, STEP_Y = 220, 320
+POSITIONS = Path(__file__).resolve().parent / "positions"  # stored positions, one file per template
 
 
 def links(node):
@@ -199,6 +203,15 @@ def style(path):
         if note and nodeType in BRANCH_TYPES:
             internal = {"label": note[0], "comment": note[1], "color": COLORS[grp]}
         node["internalInputs"] = internal
+
+    stored = POSITIONS / (path.name + ".json")
+    if stored.exists():
+        positions = json.loads(stored.read_text())
+        if positions.keys() != graph.keys():
+            raise SystemExit(f"{stored.name} : nodes without a position {sorted(graph.keys() - positions.keys())}, "
+                             f"positions without a node {sorted(positions.keys() - graph.keys())}")
+        for name, node in graph.items():
+            node["position"] = [int(round(v)) for v in positions[name]]
 
     taken = {}
     for name, node in graph.items():

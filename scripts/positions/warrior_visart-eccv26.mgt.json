@@ -1,0 +1,102 @@
+{
+ "CameraInit_1": [
+  0,
+  330
+ ],
+ "ConvertSfMFormat_1": [
+  1800,
+  435
+ ],
+ "DepthMapFilter_1": [
+  2000,
+  25
+ ],
+ "DepthMap_1": [
+  1800,
+  25
+ ],
+ "ExportImages_1": [
+  1600,
+  25
+ ],
+ "FeatureExtraction_1": [
+  400,
+  295
+ ],
+ "FeatureMatching_1": [
+  800,
+  295
+ ],
+ "ImageMatching_1": [
+  600,
+  295
+ ],
+ "ImageProcessing_1": [
+  200,
+  295
+ ],
+ "ImageSegmentationSam3_1": [
+  1400,
+  0
+ ],
+ "IntrinsicsTransforming_1": [
+  1400,
+  160
+ ],
+ "LedGetterLights_1": [
+  2600,
+  240
+ ],
+ "LedGetterPS_1": [
+  2800,
+  240
+ ],
+ "MeshFiltering_1": [
+  2400,
+  25
+ ],
+ "MeshRemoveUnseenFaces_1": [
+  3200,
+  285
+ ],
+ "Meshing_1": [
+  2200,
+  25
+ ],
+ "RNbNeuS2_1": [
+  3000,
+  240
+ ],
+ "SfMFilter_1": [
+  1000,
+  135
+ ],
+ "SfMTransfer_1": [
+  1200,
+  160
+ ],
+ "StructureFromMotion_1": [
+  1000,
+  295
+ ],
+ "Texturing_1": [
+  3400,
+  240
+ ],
+ "ExportImages_2": [
+  1600,
+  435
+ ],
+ "IntrinsicsTransforming_2": [
+  1400,
+  445
+ ],
+ "SfMFilter_2": [
+  1000,
+  455
+ ],
+ "SfMTransfer_2": [
+  1200,
+  445
+ ]
+}

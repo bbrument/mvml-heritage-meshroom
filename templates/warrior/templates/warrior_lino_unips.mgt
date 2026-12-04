@@ -2227,7 +2227,7 @@
             "version": "12.1",
             "position": [
                 0,
-                0
+                80
             ],
             "inputs": {},
             "internalInputs": {
@@ -2239,8 +2239,8 @@
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                1540,
-                0
+                1400,
+                80
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_1.input}",
@@ -2260,8 +2260,8 @@
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                440,
-                0
+                400,
+                160
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}"
@@ -2275,8 +2275,8 @@
             "nodeType": "FeatureMatching",
             "version": "2.1",
             "position": [
-                880,
-                0
+                800,
+                160
             ],
             "inputs": {
                 "input": "{ImageMatching_1.input}",
@@ -2292,8 +2292,8 @@
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                660,
-                0
+                600,
+                160
             ],
             "inputs": {
                 "input": "{FeatureExtraction_1.input}",
@@ -2310,8 +2310,8 @@
             "nodeType": "ImageProcessing",
             "version": "4.1",
             "position": [
-                220,
-                0
+                200,
+                80
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
@@ -2326,8 +2326,8 @@
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                440,
-                320
+                1200,
+                0
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
@@ -2343,8 +2343,8 @@
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                1320,
-                0
+                1200,
+                160
             ],
             "inputs": {
                 "input": "{StructureFromMotion_1.output}"
@@ -2359,8 +2359,8 @@
             "nodeType": "LINOUniPS",
             "version": "2.1",
             "position": [
-                1760,
-                0
+                1600,
+                80
             ],
             "inputs": {
                 "inputSfm": "{ExportImages_1.outputSfMData}",
@@ -2378,8 +2378,8 @@
             "nodeType": "MeshRemoveUnseenFaces",
             "version": "3.0",
             "position": [
-                2200,
-                0
+                2000,
+                125
             ],
             "inputs": {
                 "input": "{RNbNeuS2_1.outputAlbedoSfm}",
@@ -2394,8 +2394,8 @@
             "nodeType": "RNbNeuS2",
             "version": "2.2",
             "position": [
-                1980,
-                0
+                1800,
+                80
             ],
             "inputs": {
                 "inputNormalSfm": "{LINOUniPS_1.outputSfmDataNormal}",
@@ -2413,8 +2413,8 @@
             "nodeType": "StructureFromMotion",
             "version": "3.3",
             "position": [
-                1100,
-                0
+                1000,
+                160
             ],
             "inputs": {
                 "input": "{FeatureMatching_1.input}",
@@ -2432,8 +2432,8 @@
             "nodeType": "Texturing",
             "version": "6.0",
             "position": [
-                2420,
-                0
+                2200,
+                80
             ],
             "inputs": {
                 "input": "{MeshRemoveUnseenFaces_1.input}",

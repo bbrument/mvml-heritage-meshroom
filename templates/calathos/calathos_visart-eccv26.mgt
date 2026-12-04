@@ -3339,7 +3339,7 @@
             "version": "12.1",
             "position": [
                 0,
-                0
+                135
             ],
             "inputs": {},
             "internalInputs": {
@@ -3351,8 +3351,8 @@
             "nodeType": "ConvertSfMFormat",
             "version": "2.0",
             "position": [
-                2200,
-                320
+                2000,
+                190
             ],
             "inputs": {
                 "input": "{ExportImages_2.outputSfMData}",
@@ -3367,7 +3367,7 @@
             "nodeType": "DepthMapFilter",
             "version": "4.0",
             "position": [
-                2420,
+                2200,
                 0
             ],
             "inputs": {
@@ -3383,7 +3383,7 @@
             "nodeType": "DepthMap",
             "version": "5.1",
             "position": [
-                2200,
+                2000,
                 0
             ],
             "inputs": {
@@ -3399,7 +3399,7 @@
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                1980,
+                1800,
                 0
             ],
             "inputs": {
@@ -3420,8 +3420,8 @@
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                1980,
-                320
+                1800,
+                190
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_2.input}",
@@ -3440,8 +3440,8 @@
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                660,
-                0
+                600,
+                135
             ],
             "inputs": {
                 "input": "{ImageSegmentationSam3_1.input}",
@@ -3456,8 +3456,8 @@
             "nodeType": "FeatureMatching",
             "version": "2.1",
             "position": [
-                1100,
-                0
+                1000,
+                235
             ],
             "inputs": {
                 "input": "{ImageMatching_1.input}",
@@ -3473,8 +3473,8 @@
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                880,
-                0
+                800,
+                235
             ],
             "inputs": {
                 "input": "{FeatureExtraction_1.input}",
@@ -3491,8 +3491,8 @@
             "nodeType": "ImageProcessing",
             "version": "4.1",
             "position": [
-                220,
-                0
+                200,
+                135
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
@@ -3507,8 +3507,8 @@
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                440,
-                0
+                400,
+                135
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
@@ -3524,8 +3524,8 @@
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                1760,
-                0
+                1600,
+                45
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
@@ -3540,8 +3540,8 @@
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                1760,
-                320
+                1600,
+                315
             ],
             "inputs": {
                 "input": "{SfMTransfer_2.output}"
@@ -3556,8 +3556,8 @@
             "nodeType": "LedGetterLights",
             "version": "1.0",
             "position": [
-                3080,
-                320
+                2800,
+                100
             ],
             "inputs": {
                 "inputSfm": "{ConvertSfMFormat_1.output}",
@@ -3574,8 +3574,8 @@
             "nodeType": "LedGetterPS",
             "version": "1.0",
             "position": [
-                3300,
-                320
+                3000,
+                100
             ],
             "inputs": {
                 "inputSfm": "{LedGetterLights_1.inputSfm}",
@@ -3592,7 +3592,7 @@
             "nodeType": "MeshFiltering",
             "version": "3.0",
             "position": [
-                2860,
+                2600,
                 0
             ],
             "inputs": {
@@ -3607,8 +3607,8 @@
             "nodeType": "MeshRemoveUnseenFaces",
             "version": "3.0",
             "position": [
-                3740,
-                320
+                3400,
+                145
             ],
             "inputs": {
                 "input": "{RNbNeuS2_1.outputAlbedoSfm}",
@@ -3623,7 +3623,7 @@
             "nodeType": "Meshing",
             "version": "7.0",
             "position": [
-                2640,
+                2400,
                 0
             ],
             "inputs": {
@@ -3639,8 +3639,8 @@
             "nodeType": "RNbNeuS2",
             "version": "2.2",
             "position": [
-                3520,
-                320
+                3200,
+                100
             ],
             "inputs": {
                 "inputNormalSfm": "{LedGetterPS_1.outputSfmDataNormal}",
@@ -3658,8 +3658,8 @@
             "nodeType": "SfMFilter",
             "version": "2.0",
             "position": [
-                1320,
-                -256
+                1200,
+                45
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
@@ -3674,8 +3674,8 @@
             "nodeType": "SfMFilter",
             "version": "2.0",
             "position": [
-                1320,
-                320
+                1200,
+                395
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
@@ -3690,8 +3690,8 @@
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                1540,
-                0
+                1400,
+                45
             ],
             "inputs": {
                 "input": "{SfMFilter_1.outputSfMData_selected}",
@@ -3707,8 +3707,8 @@
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                1540,
-                320
+                1400,
+                315
             ],
             "inputs": {
                 "input": "{SfMFilter_2.outputSfMData_selected}",
@@ -3725,8 +3725,8 @@
             "nodeType": "StructureFromMotion",
             "version": "3.3",
             "position": [
-                1320,
-                0
+                1200,
+                235
             ],
             "inputs": {
                 "input": "{FeatureMatching_1.input}",
@@ -3744,8 +3744,8 @@
             "nodeType": "Texturing",
             "version": "6.0",
             "position": [
-                3960,
-                320
+                3600,
+                100
             ],
             "inputs": {
                 "input": "{MeshRemoveUnseenFaces_1.input}",
